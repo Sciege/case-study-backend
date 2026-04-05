@@ -162,11 +162,22 @@ router.put('/users/:studentId', async (req, res) => {
 // Delete User (Admin)
 router.delete('/users/:studentId', async (req, res) => {
   try {
-    const result = await User.findOneAndDelete({ studentId: req.params.studentId });
-    if (!result) return res.status(404).json({ error: 'User not found' });
-    res.status(204).send();
+    const { studentId } = req.params;
+    console.log('--- DELETE REQUEST RECEIVED ---');
+    console.log('Target Student ID:', studentId);
+
+    const result = await User.findOneAndDelete({ studentId: studentId });
+    
+    if (!result) {
+      console.log('Result: User not found');
+      return res.status(404).json({ error: 'User not found' });
+    }
+
+    console.log('Result: Success');
+    res.status(200).json({ message: 'User deleted successfully' });
   } catch (err) {
-    res.status(400).json({ error: err.message });
+    console.error('CRITICAL DELETE ERROR:', err);
+    res.status(500).json({ error: err.message });
   }
 });
 
