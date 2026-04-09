@@ -10,7 +10,8 @@ const ScanHistorySchema = new mongoose.Schema({
 const UserSchema = new mongoose.Schema({
   studentId: { type: String, required: true, unique: true },
   totalScore: { type: Number, default: 0 },
-  scanHistory: [ScanHistorySchema]
+  scanHistory: [ScanHistorySchema],
+  achievements: [{ type: mongoose.Schema.Types.ObjectId, ref: 'Achievement' }]
 });
 
 module.exports = mongoose.model('User', UserSchema);
